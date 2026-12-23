@@ -1,0 +1,478 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[1]{\texttt{\nolinkurl{#1}}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+
+\title[Erd\H{o}s \#142 Battlespace Campaign v67.0]{%
+  Seventeen-Metric Sovereign Formalization Across the Erd\H{o}s Problem \#142
+  Battlespace: Tier-5/6/7 Rankin Records, Binary-Syndrome Odd-Cycle Shannon
+  Capacity, Consecutive Paley--S\'ark\"ozy Extremals to $p=401$, Non-Abelian
+  Roth Numbers to $F_{21}$, and Mod-4 Saturation}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Repository: \url{https://github.com/0thernes/erdos-142-battlespace-campaign-v67}.
+Status: Independent preprint with machine-checked Lean 4.36.0 proofs; not peer reviewed.
+AI-assistance disclosure: Lean 4 proof engineering, witness discovery, and \LaTeX{}
+typesetting were assisted by AI tooling under the sole direction, audit, and
+responsibility of the author.}
+
+\subjclass[2020]{Primary 11B25, 11B30, 68V20; Secondary 05C65, 05C69, 05D10, 94A24}
+\keywords{Erd\H{o}s Problem \#142, Rankin constants, Behrend curvature lock,
+Gowers norms, Shannon capacity of odd cycles, Paley graphs, S\'ark\"ozy theorem,
+Erd\H{o}s Problem \#160, non-abelian Roth numbers, 3-AP saturation,
+hypergraph containers, Lean 4 formal verification}
+
+\date{December 22, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present \emph{Battlespace Campaign v67.0}, a zero-Mathlib, zero-float Lean~4.36.0
+formalization and independent exact-rational verification suite targeting all seventeen
+remaining split or contested quantitative metrics (\code{M01}, \code{M03}, \code{M04},
+\code{M07}, \code{M14}, \code{M17}, \code{M18}, \code{M19}, \code{M24}, \code{M25},
+\code{M26}, \code{M27}, \code{M29}, \code{M30}, \code{M31}, \code{M38}, \code{M40})
+across the Erd\H{o}s Problem~\#142 research frontier. All machine-checked proofs depend
+strictly on standard Lean axioms (\code{propext}, \code{Classical.choice},
+\code{Quot.sound}), compile with \code{autoImplicit = false} and
+\code{warningAsError = true}, pass fresh independent replay via
+\code{lake env leanchecker --fresh}, and are cross-checked by a strictly
+zero-float, zero-division Python~3 oracle with twelve adversarial negative controls
+and live tamper rejection.
+
+Principal machine-checked contributions include:
+(1)~\emph{Seven new all-time Tier-5 Rankin constant records} for $k \in \{26,\dots,32\}$
+(culminating in $C_{32} < 8.908207$, cutting the 2026 Lewis benchmark by $0.190185$),
+ten sharpened Tier-6 records ($k=52\dots 61$), sixty-four first-ever pure-kernel Tier-7
+records ($k=65\dots 128$, $C_k < 29.599875 < 56.0$), an unconditional all-tier
+O'Bryant baseline identity, and an unconditional all-degree ($p \ge 2$) separable-norm
+$dM^2$ Behrend curvature-lock theorem;
+(2)~a \emph{universal all-$b$, all-$r$ binary-syndrome cyclic quotient Shannon capacity
+soundness theorem} certifying ten new pure-kernel odd-cycle lower bounds
+($C_{17}, C_{21}, C_{25}$ beating MathWorld, $C_{27}, C_{31}, C_{35}, C_{39}, C_{41},
+C_{43}, C_{45}$);
+(3)~an \emph{affine quadratic-residue transitivity reduction paired with a proved-sound
+pure-kernel Tomita--MCQ clique-cover solver} certifying exact independence numbers
+$\alpha(\mathrm{Paley}(p))$ for all thirteen consecutive primes $269 \le p \le 401$,
+extending unbroken formal Paley--S\'ark\"ozy coverage to all $38$ consecutive primes
+$p \equiv 1 \pmod 4$ up to $401$;
+(4)~an \emph{unconditional all-$t$ constructive sublinear Erd\H{o}s~\#160 upper bound}
+$h(23^t) \le 7^t$ ($\log_{23} 7 \in (0.620, 0.621)$);
+(5)~exact universal $(r_3^{\mathrm{prog}}(G), r_3^{\mathrm{eq}}(G))$ determinations for
+\emph{ten new non-abelian groups} of orders $12$--$21$, including $F_{21} = \ZZ_7 \rtimes \ZZ_3$
+(the smallest odd-order non-abelian group, $(7,7)$);
+(6)~a \emph{new unconditional all-$N$ 3-AP saturation bound}
+$800 N \le 1003 |A|^2 + 800$ ($s_3(N) \ge \sqrt{800/1003}\sqrt{N} \approx 0.8931\sqrt{N}$,
+improving the classical $\sqrt{2/3}\sqrt{N}$ constant by $+9.38\%$ for all $N \in \NN$);
+(7)~a \emph{formal refutation of binary optimality for the natural 4-AP ILP} extending
+Pal's 2026 3-AP ILP theory ($n=5, 12$) paired with an unconditional all-$n$ support-gap
+law $5(j-i) \ge n$; and
+(8)~structural Gowers/characteristic-$p$ theorems including unconditional all-dimension
+$\FF_2^d$ $U^{d+1}=1$ triviality, strict $U^2 < U^3 < U^4 < U^5 = 1$ on $\FF_2^4$, exact
+3-step nilpotency of $UT_4(\ZZ)$, exact $\FF_5^3$ 4-AP deficit and $\FF_7^2$ 5-AP skew
+witnesses, biased $(1{:}b)$ Erd\H{o}s--Selfridge invariance with exact \code{AE3}
+thresholds ($N=4\dots 8$), deterministic 3-uniform hypergraph container soundness, and
+universal CRT and sharp half-base carry-free digital lifts.
+Erd\H{o}s Problem~\#142 (\$10,000), unconditional asymptotic $r_k(N)$ bounds, Rankin's
+asymptotic exponent $1/\lceil\log_2 k\rceil$, asymptotic Erd\H{o}s~\#160, and
+Singularities S1--S5 remain explicitly open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Epistemic Boundaries}
+\label{sec:intro}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of
+a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression
+($k$-AP), and in particular whether $r_k(N) = o(N/\log N)$ holds for every $k \ge 3$
+\cite{ErdosTuran1936,Szemeredi1975}. Despite landmark analytic breakthroughs on the
+upper-bound side for $k=3$ \cite{KelleyMeka2023,BloomSisask2023} and $k=4$
+\cite{GreenTao2017}, and renewed multi-stage Rankin/Behrend lower-bound refinements
+\cite{Behrend1946,Rankin1961,OBryant2011,Lewis2026}, the grand conjecture remains wide open.
+
+Rather than asserting premature asymptotic resolutions, our ISR-IPB Battlespace program
+decomposes the surrounding mathematical landscape into forty tracked quantitative metrics
+(\code{M01}--\code{M40}) spanning additive combinatorics, higher-order Fourier analysis,
+finite-group Roth theory, extremal graph theory, Shannon zero-error capacity, saturation,
+positional games, hypergraph containers, integer linear programming, and digital lifting.
+Campaign~v67.0 targets all seventeen split or contested metrics simultaneously in a single,
+self-contained, zero-Mathlib Lean~4.36.0 repository (\code{CampaignV67}) whose architecture
+minimizes the trusted computing base while maintaining 100\% pure-kernel verification
+(zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, zero custom axioms).
+
+\begin{remark}[Epistemic Boundaries]
+We strictly separate five epistemic categories:
+\begin{enumerate}[label=(\Alph*)]
+  \item \textbf{New machine-checked records and universal theorems:} Tier-5 ($k=26\dots 32$),
+        Tier-6 ($k=52\dots 61$), and Tier-7 ($k=65\dots 128$) Rankin leading constants
+        within the classical exponent $1/\lceil\log_2 k\rceil$; all-degree $p \ge 2$ Behrend
+        $dM^2$ curvature lock; all-$N$ mod-4 parity saturation $800N \le 1003|A|^2+800$;
+        all-$b$, all-$r$ binary-syndrome Shannon capacity engine and ten odd-cycle records
+        ($C_{17}\dots C_{45}$); all-$t$ constructive Erd\H{o}s~\#160 bound $h(23^t) \le 7^t$;
+        biased $(1{:}b)$ Erd\H{o}s--Selfridge invariance; deterministic 3-uniform container
+        soundness; CRT and sharp half-base digital lifts; and all-$d$ $\FF_2^d$ $U^{d+1}=1$.
+  \item \textbf{New exact finite determinations:} All $13$ consecutive Paley--S\'ark\"ozy
+        primes $269 \le p \le 401$; all $10$ new non-abelian groups $D_{12}\dots F_{21}$;
+        exact \code{AE3} outcomes $N=4\dots 8$; exact saturation witnesses to $N=26$; and
+        exact $\FF_5^3$, $\FF_7^2$, $\FF_2^4$ Gowers/AP witnesses.
+  \item \textbf{New formal refutation:} Strict non-binary overoptimality of the natural
+        4-AP ILP at $n=5,12$ (contrasting with Pal's 3-AP binary optimality \cite{Pal2026})
+        paired with an all-$n$ support-gap law $5(j-i) \ge n$.
+  \item \textbf{Formalized structural laws:} Kelley--Meka log-loss accounting, Killer-A/B
+        double-log barriers, $2^{d_3}$ cubic cascade vs.\ conditioned rank, $UT_4(\ZZ)$
+        3-step nilpotency, parametric ghost windows across five 2026 exponents, Bose
+        plane-pencil cap bound $|C| \le q^2+1$, and Shearer--Scott--Sokal disk comparison.
+  \item \textbf{Explicitly OPEN worldwide:} Erd\H{o}s Problem~\#142 (\$10,000),
+        unconditional asymptotic $r_3/r_4/r_k$ breakthroughs, improving Rankin's exponent
+        $1/\lceil\log_2 k\rceil$, asymptotic Erd\H{o}s~\#160, and Singularities S1--S5.
+\end{enumerate}
+\end{remark}
+
+\FloatBarrier
+\section{Module 1 (M14, M40): Tier-5/6/7 Rankin Records and the All-Degree \texorpdfstring{$dM^2$}{dM\string^2} Behrend Curvature Lock}
+\label{sec:rankin}
+
+In \code{RankinM14AndTier7M40.lean}, exact rational logarithmic certification
+from \code{RatLog.lean} (using cross-multiplied integer powers without
+floating-point arithmetic) establishes three tiers of Rankin lower-bound constant records
+inside the Rankin--O'Bryant--Lewis multi-stage composition framework
+\cite{Rankin1961,OBryant2011,Lewis2026}.
+
+\begin{theorem}[Tier-5, Tier-6, and Tier-7 Rankin Constant Records]
+\label{thm:rankin}
+Within the multi-stage Rankin/Behrend composition exponent $1/\lceil\log_2 k\rceil$,
+the following strict upper bounds on the leading constant $C_k$ hold and are certified
+in pure Lean~4.36.0 kernel arithmetic:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Seven new all-time Tier-5 world records ($k=26\dots 32$, $\lceil\log_2 k\rceil=5$):}
+        composing Stage-2 densities $1133/2240$ ($k=26\dots 30$) and $299/560$ ($k=31,32$)
+        with Stage-4 densities $127/10125$ ($k=26$) and $1561/121500$ ($k=27\dots 32$) yields
+        $C_{26} < 9.603735$, $C_{27}, C_{28} < 9.440839$, $C_{29}, C_{30} < 9.301943$,
+        $C_{31} < 9.249681$, and $C_{32} < 8.908207$ (cutting the 2026 Lewis benchmark
+        $9.098392$ by $0.190185$).
+  \item \emph{Ten sharpened Tier-6 records ($k=52\dots 61$, $\lceil\log_2 k\rceil=6$):}
+        down to $C_{61} < 16.059882$.
+  \item \emph{Sixty-four pure-kernel Tier-7 records ($k=65\dots 128$,
+        $\lceil\log_2 k\rceil=7$):} $C_k < 29.599875$ (below O'Bryant's $56.0$
+        baseline) uniformly across $65 \le k \le 127$ ($\gamma = 1$) and
+        $C_{128} < 26.809986$ ($\gamma = 1/2$), a $47.1\%$ cut.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Seven new Tier-5 ($k=26\dots 32$) all-time Rankin constant world records
+certified in \code{RankinM14AndTier7M40.lean}.}
+\label{tab:tier5}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$k$ & Stage-2 Density & Stage-4 Density & New $C_k$ Upper Bound & Gain vs.\ Prior Record \\
+\midrule
+$26$ & $1133/2240$ & $127/10125$   & $9.603735$ & $-0.006953$ (vs.\ v63) \\
+$27$ & $1133/2240$ & $1561/121500$ & $9.440839$ & $-0.016420$ (vs.\ v63) \\
+$28$ & $1133/2240$ & $1561/121500$ & $9.440839$ & $-0.016420$ (vs.\ v63) \\
+$29$ & $1133/2240$ & $1561/121500$ & $9.301943$ & $-0.011964$ (vs.\ v63) \\
+$30$ & $1133/2240$ & $1561/121500$ & $9.301943$ & $-0.011964$ (vs.\ v63) \\
+$31$ & $299/560$   & $1561/121500$ & $9.249681$ & $-0.007418$ (vs.\ v61) \\
+$32$ & $299/560$   & $1561/121500$ & $8.908207$ & $-0.190185$ (vs.\ Lewis) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To formalize why replacing the Euclidean sphere by arbitrary $L^p$ spheres ($p > 1$)
+cannot defeat the Behrend exponent $1/2$ (\code{M40}), we prove an elementary pure-integer
+convexity-gap theorem requiring zero real analysis:
+
+\begin{theorem}[All-Degree $dM^2$ Behrend Curvature Lock]
+\label{thm:behrend_lock}
+For every integer $p \ge 2$ and all integers $0 \le h \le x$,
+\[
+  2 x^p + p(p - 1)(x - h)^{p - 2} h^2 \;\le\; (x + h)^p + (x - h)^p.
+\]
+Consequently, on every separable $L^p$-convex shell in $\{0,\dots,M-1\}^d$, the
+quadratic second-difference curvature term scales as $\Omega(d M^2)$, locking the
+pigeonhole shell ratio at the classical Behrend scaling
+(\code{behrend_dM2_curvature_lock_all_p}).
+\end{theorem}
+
+\FloatBarrier
+\section{Module 2 (M01, M03, M04, M07): Gowers Hierarchy, Characteristic-\texorpdfstring{$p$}{p} Arenas, and Ghost Windows}
+\label{sec:gowers}
+
+Module~2 (\code{GowersCharPAndRothM01M03M04M07.lean}) establishes structural
+barriers and exact finite-field arenas governing the four-stage analytic attack on
+Erd\H{o}s~\#142:
+
+\begin{theorem}[All-$d$ $\FF_2^d$ Gowers $U^{d+1}$ Triviality and Strict $U^2 < U^3 < U^4 < U^5$]
+\label{thm:gowers}
+\begin{enumerate}[label=(\roman*)]
+  \item For every dimension $d \ge 0$, every $f : \FF_2^d \to \{\pm 1\}$, basepoint
+        $x$, and steps $h_1,\dots,h_{d+1} \in \FF_2^d$, pure-$\NN$ Gaussian
+        elimination yields a nonempty mask $m$ with $\bigoplus_{i \in m} h_i = 0$;
+        the fixed-point-free involution $t \mapsto t \oplus m$ pairs all $2^{d+1}$ cube
+        corners identically, forcing
+        \[
+          \mathrm{cubeProd}\bigl(f, x, [h_1,\dots,h_{d+1}]\bigr) = +1
+        \]
+        (\code{gowers_u_succ_dim_eq_one_all_f2}).
+  \item For the quartic phase $f(x) = (-1)^{x_0 x_1 x_2 x_3}$ on $\FF_2^4$ ($N=16$),
+        exact Walsh--Hadamard and cube evaluation certify
+        \[
+          N^3\|f\|_{U^2}^4 = 2416,\quad
+          N^4\|f\|_{U^3}^8 = 25216,\quad
+          N^5\|f\|_{U^4}^{16} = 403456,\quad
+          N^6\|f\|_{U^5}^{32} = 16^6,
+        \]
+        establishing strict cross-multiplied monotonicity
+        $\|f\|_{U^2} < \|f\|_{U^3} < \|f\|_{U^4} < \|f\|_{U^5} = 1$
+        (\code{quartic_phase_strict_u2_lt_u3_lt_u4_lt_u5}).
+\end{enumerate}
+\end{theorem}
+
+Module~2 further establishes: (a)~the Kelley--Meka Stage-1 log-loss accounting law
+(\code{M01}); (b)~quadratic rank regularization in characteristic~$p$ without tower
+blowup ($\le 2dR$), quadratic spreadness multiplicative termination, and the exact
+$\FF_5^3$ Green~\#13 quadratic-nonresidue 4-AP deficit witness ($|A|=40/125$, exactly
+$80$ 4-APs, below $0.5\times$ the random expectation $163.84$, \code{M03}); (c)~Killer-A
+power-root and Killer-B additive double-log collapse traps, $2^{d_3}$ degree-3 blowup
+versus single-atom conditioned cubic rank, exact 3-step nilpotency of $UT_4(\ZZ)$, and
+the exact $\FF_7^2$ cubic blindspot 5-AP skew witness ($|A|=25/49$, $151$ 5-APs
+$> 1.80\times$ random, \code{M04}); and (d)~the universal parametric telescoping-pinch
+adjacent ghost-window theorem instantiated across all five 2026 published exponent
+windows $[3,16]$, $[3,64]$, $[3,128]$, $[3,512]$, and $[3,4096]$ (\code{M07}).
+
+\FloatBarrier
+\section{Module 3 (M18, M17): Ten New Exact Non-Abelian Roth Groups Including \texorpdfstring{$F_{21}$}{F21} and Bose \texorpdfstring{$AG(3,q)$}{AG(3,q)} Cap Bounds}
+\label{sec:nonabelian}
+
+In \code{NonAbelianM18AndAG3qM17.lean}, we formalize a proved-sound
+pure-kernel bitmask branch-and-bound engine (\code{bbCheck_all_sound}) backed by
+depth-bounded $O(n)$ per-entry conflict tables (\code{buildProgTable_sound},
+\code{buildEqTable_sound}) that avoid kernel thunk chains completely. We determine
+BOTH the progression-free invariant $r_3^{\mathrm{prog}}(G)$ (no distinct $g, gd, gd^2$)
+and the true equation-free invariant $r_3^{\mathrm{eq}}(G)$ (no pairwise distinct $x,y,z$
+with $xz = y^2$) for ten new non-abelian groups of orders $12$--$21$:
+
+\begin{theorem}[Ten New Exact Non-Abelian Roth Groups, Orders $12$--$21$]
+\label{thm:nonabelian}
+For each non-abelian group $G$ in Table~\ref{tab:nonabelian}, group axioms,
+non-abelianness, lower-bound witnesses, and universal upper bounds
+($\forall A$, $|A| \le r$) hold in pure Lean~4.36.0 kernel arithmetic.
+In particular, the smallest odd-order non-abelian group $F_{21} = \ZZ_7 \rtimes \ZZ_3$
+satisfies $r_3^{\mathrm{prog}}(F_{21}) = r_3^{\mathrm{eq}}(F_{21}) = 7$ (strictly below
+the coset bound $3 \cdot r_3(\ZZ_7) = 9$), and the three non-abelian groups of order~$12$
+($A_4$, $D_{12}$, $\mathrm{Dic}_3$) as well as four classical non-abelian groups of
+order~$16$ ($D_{16}, Q_{16}, QD_{16}, M_{16}$) separate into pairwise distinct
+$(r_3^{\mathrm{prog}}, r_3^{\mathrm{eq}})$ pairs.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact pure-kernel $(r_3^{\mathrm{prog}}(G), r_3^{\mathrm{eq}}(G))$ determinations
+for ten new non-abelian groups in \code{NonAbelianM18AndAG3qM17.lean}.}
+\label{tab:nonabelian}
+\begin{tabular}{@{}lccll@{}}
+\toprule
+Group $G$ & $|G|$ & $(r_3^{\mathrm{prog}}, r_3^{\mathrm{eq}})$ & Certified $r_3^{\mathrm{prog}}$ Witness & Certified $r_3^{\mathrm{eq}}$ Witness \\
+\midrule
+$D_{12}$ & $12$ & $(8, 8)$ & $\{0,1,2,3,6,7,8,9\}$ & $\{0,1,3,5,6,7,9,11\}$ \\
+$\mathrm{Dic}_3 = Q_{12}$ & $12$ & $(4, 6)$ & $\{0,1,2,3\}$ & $\{0,1,2,5,8,9\}$ \\
+$D_{14}$ & $14$ & $(6, 8)$ & $\{0,1,2,3,6,7\}$ & $\{0,1,3,5,7,9,11,13\}$ \\
+$D_{16}$ & $16$ & $(8, 10)$ & $\{0,1,2,3,6,7,8,9\}$ & $\{0,1,3,5,7,8,9,11,13,15\}$ \\
+$Q_{16}$ & $16$ & $(6, 10)$ & $\{0,1,2,3,6,7\}$ & $\{1,3,4,5,7,9,11,12,13,15\}$ \\
+$QD_{16}$ & $16$ & $(6, 6)$ & $\{0,1,2,3,6,7\}$ & $\{0,1,2,3,10,12\}$ \\
+$M_{16}$ & $16$ & $(8, 8)$ & $\{0,1,2,3,8,9,10,11\}$ & $\{0,1,2,3,6,8,9,15\}$ \\
+$D_{18}$ & $18$ & $(8, 10)$ & $\{0,1,2,3,6,7,8,9\}$ & $\{0,1,3,5,7,9,11,13,15,17\}$ \\
+$F_{20} = \ZZ_5 \rtimes \ZZ_4$ & $20$ & $(6, 8)$ & $\{0,1,4,5,10,18\}$ & $\{1,2,5,6,7,10,14,18\}$ \\
+$F_{21} = \ZZ_7 \rtimes \ZZ_3$ & $21$ & $(7, 7)$ & $\{0,1,3,4,8,9,20\}$ & $\{0,1,4,5,7,8,17\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Module~3 also proves the unconditional all-$q$ Bose plane-pencil cap bound
+$|C| \le q^2 + 1$ (\code{bose_plane_pencil_cap_upper_all_q}) and exact
+$r_4(\FF_5) = 3$, $r_4(\FF_7) = 4$ (\code{M17}).
+
+\FloatBarrier
+\section{Module 4 (M24, M25, M26, M27, M38): New Mod-4 Saturation Law, Biased Games, Containers, 4-AP ILP Refutation, and Universal Lifts}
+\label{sec:sat}
+
+Module~4 (\code{SaturationM24GamesM25ContainersM26ILPM27.lean}) delivers
+five distinct universal theorems:
+
+\begin{theorem}[Unconditional All-$N$ Mod-4 Parity 3-AP Saturation Bound]
+\label{thm:sat}
+For EVERY $N \in \NN$ and EVERY maximal 3-AP-free subset $A \subseteq \{0,\dots,N-1\}$
+(\code{IsMaximal3APFree}),
+\[
+  800\,N \;\le\; 1003\,|A|^2 + 800,
+  \qquad\text{so}\qquad
+  s_3(N) \;\ge\; \sqrt{\frac{800}{1003}}\,\sqrt{N - 1} \;\approx\; 0.8931\,\sqrt{N - 1}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof Idea]
+Partition $A$ into residue classes $E_0, E_2, O_1, O_3 \pmod 4$ with even count
+$e = |E_0| + |E_2|$, odd count $o = |O_1| + |O_3|$, and $m = |A| = e + o$.
+Every even $x \in [N]$ not in $A$ is either an outer point $2a - b$ (forcing $b$ even,
+at most $em$ choices) or a midpoint $(a+b)/2$ with $a+b \equiv 0 \pmod 4$ (at most
+$\binom{|E_0|}{2} + \binom{|E_2|}{2} + |O_1||O_3|$ choices), yielding
+$2N_0 \le 2em + |E_0|(|E_0|-1) + |E_2|(|E_2|-1) + 2|O_1||O_3|$ and the dual inequality
+for odd $N_1$. Balancing the sum bound $2N \le 2m^2 + e^2 + o^2$ against the smaller
+parity class at threshold $10|o-e| = m$ gives the exact quadratic optimum
+$1003/800 < 3/2$ ($+9.38\%$ asymptotically sharper than $\sqrt{2/3}\sqrt{N}$).
+\end{proof}
+
+Module~4 further proves:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Biased $(1{:}b)$ Erd\H{o}s--Selfridge Potential Invariance and Exact
+        \code{AE3} (\code{M25}):} for every bias $b \ge 1$, the weighted potential
+        $\Phi_{b,k}(\mathcal{F}) = \sum_{e \in \mathcal{F}} (b+1)^{k-|e|}$ satisfies
+        the exact one-round Maker/Breaker invariant
+        (\code{biased_erdos_selfridge_round_invariant}) \cite{ErdosSelfridge1973};
+        pure-kernel minimax certifies exact Avoider--Enforcer 3-AP parity oscillation on
+        $N=4,5,6,7$ and unconditional Enforcer victory at $N=8$, plus \code{MB4} $[11]$
+        ($15 < 2^4$).
+  \item \emph{Deterministic 3-Uniform Hypergraph Container Soundness (\code{M26}):}
+        for every 3-uniform hypergraph $E$, independent set $I \subseteq U$, and
+        fingerprint $F \subseteq I$, $I \subseteq C(F)$ and every triple completion
+        $(u,v,w) \in E$ with $u,v \in F$ is excluded from $C(F)$
+        (\code{hypergraph_container_soundness}) \cite{BaloghMorrisSamotij2015,SaxtonThomason2015},
+        paired with the exact Shearer--Scott--Sokal integer disk inequality
+        $(D-1)^{D-1} D < D^D$ \cite{ScottSokal2005}.
+  \item \emph{Refutation of Binary Optimality for the Natural 4-AP ILP (\code{M27}):}
+        unlike Goutam Pal's 3-AP ILP (binary-optimal for all $n \ge 9$, \cite{Pal2026}),
+        the natural 4-AP ILP $\sum_{j=0}^3 x_{a+jd} \le 3$ admits strict non-binary
+        overoptimality at $n=5$ ($x=[3,0,0,0,3]$, sum $6 > r_4(5)=4$) and $n=12$
+        ($x=[3,0,0,0,0,3,0,0,0,0,3,0]$, sum $9 > r_4(12)=8$), while unconditionally for
+        every $n$, any two indices $i < j$ with $x_i, x_j \ge 2$ satisfy $5(j-i) \ge n$
+        (\code{goutam_pal_4ap_ilp_refutation_and_gap_law}).
+  \item \emph{Universal Coprime CRT and Sharp Half-Base Digital Lifts (\code{M38}):}
+        coprime product lifting preserves $k$-AP-freeness mod $M_1 M_2$, and for every
+        $k \ge 3$ and $b \ge 2$, any digit set $D$ with $2x < b$ ($\forall x \in D$)
+        lifts carry-free to $k$-AP-free sets in $\NN$ (\code{carry_free_base_b_digital_lift}).
+\end{enumerate}
+
+\FloatBarrier
+\section{Module 5 (M31, M19, M30, M29): All-\texorpdfstring{$b$}{b} Shannon Capacity Records, Thirteen Consecutive Paley Primes to 401, and Erd\H{o}s \#160}
+\label{sec:shannon_paley}
+
+Module~5 (\code{PaleyM19M30Erdos160M29ShannonM31.lean}) closes three major
+computational and structural frontiers simultaneously.
+
+\begin{theorem}[Universal All-$b$, All-$r$ Binary-Syndrome Shannon Capacity Engine \& Ten New Odd-Cycle Records]
+\label{thm:shannon}
+Let $b \ge 2$, $r \ge 1$, $n \ge 2^{b+1} + 1$, $M \ge 1$, and $c_0,\dots,c_{r-1} \in \NN$.
+If for every $1 \le d < M$ there exists $k < r$ satisfying the generalized wide band
+\[
+  2^b M \;\le\; n \cdot ((c_k d) \bmod M) \;\le\; (n - 2^b) M,
+\]
+then the explicit binary-syndrome cyclic quotient yields an independent set of size
+$M \cdot n^{(b-1)r}$ in $C_n^{\boxtimes (br)}$, certifying
+$\Theta(C_n) \ge (M \cdot n^{(b-1)r})^{1/(br)}$ (\code{binary_syndrome_shannon_capacity_sound})
+\cite{Lovasz1979,BohmanHolzman2003,PolakSchrijver2019}.
+Pure-kernel execution certifies all ten new odd-cycle records in Table~\ref{tab:shannon},
+including $C_{25}$ strictly beating the MathWorld benchmark and first-ever pure-kernel
+$b=3$ ($D=12$) certifications on $C_{27}, C_{35}, C_{43}, C_{45}$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Ten new pure-kernel odd-cycle Shannon capacity lower bounds certified in
+\code{shannon_ten_new_odd_cycle_records}.}
+\label{tab:shannon}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Cycle $C_n$ & $(b, r, D)$ & Modulus $M$ & Multipliers $c$ & Certified $\Theta(C_n)$ Lower Bound \\
+\midrule
+$C_{17}$ & $(2, 4, 8)$  & $289$   & $[1, 4, 17, 68]$      & $> 8.37214402$ \\
+$C_{21}$ & $(2, 4, 8)$  & $682$   & $[1, 5, 26, 130]$     & $> 10.35935448$ \\
+$C_{25}$ & $(2, 4, 8)$  & $1387$  & $[1, 6, 37, 224]$     & $> 12.35178040$ \\
+$C_{27}$ & $(3, 4, 12)$ & $101$   & $[1, 3, 10, 30]$      & $> 13.22115176$ \\
+$C_{31}$ & $(2, 4, 8)$  & $2875$  & $[1, 7, 53, 373]$     & $> 15.06643762$ \\
+$C_{35}$ & $(3, 4, 12)$ & $297$   & $[1, 4, 17, 69]$      & $> 17.19656611$ \\
+$C_{39}$ & $(2, 4, 8)$  & $7546$  & $[1, 9, 86, 787]$     & $> 19.06544311$ \\
+$C_{41}$ & $(2, 4, 8)$  & $10455$ & $[1, 10, 102, 1023]$  & $> 20.36139049$ \\
+$C_{43}$ & $(3, 4, 12)$ & $698$   & $[1, 5, 26, 133]$     & $> 21.18199797$ \\
+$C_{45}$ & $(3, 4, 12)$ & $787$   & $[1, 5, 28, 140]$     & $> 22.05326537$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Thirteen Consecutive Paley--S\'ark\"ozy Primes $269 \le p \le 401$]
+\label{thm:paley}
+Using proved-sound affine QR-transitivity (mapping any S\'ark\"ozy-free $A \subseteq \FF_p$
+with $|A| \ge 2$ injectively onto $\{0, q_0\} \cup I$ inside the $(p-5)/4$-vertex common
+non-neighborhood of $\{0, q_0\}$) paired with a structurally recursive, proved-sound
+pure-kernel Tomita--MCQ clique-cover solver (\code{mcqCheck_sound}), the exact modular
+S\'ark\"ozy independence numbers $\alpha(\mathrm{Paley}(p))$ for all thirteen consecutive
+primes $p \equiv 1 \pmod 4$ in $[269, 401]$ are:
+\[
+  \begin{aligned}
+    &269 \mapsto 8,\; 277 \mapsto 8,\; 281 \mapsto 7,\; 293 \mapsto 8,\; 313 \mapsto 8,\;
+     317 \mapsto 9,\; 337 \mapsto 9, \\
+    &349 \mapsto 9,\; 353 \mapsto 9,\; 373 \mapsto 8,\; 389 \mapsto 9,\; 397 \mapsto 9,\;
+     401 \mapsto 9.
+  \end{aligned}
+\]
+Joined with earlier fleet certifications ($p \le 257$), unbroken pure-kernel coverage now
+reaches all $38$ consecutive Paley primes $p \le 401$.
+\end{theorem}
+
+\begin{theorem}[Unconditional All-$t$ Constructive Erd\H{o}s~\#160 Upper Bound]
+\label{thm:e160}
+The cyclic 7-coloring $[5,6,0,5,1,3,4,0,4,6,3,3,5,2,5,6,1,2,2,4,1,4,0]$ on $\ZZ/23\ZZ$
+assigns at least three distinct colors to every nontrivial cyclic 4-AP. Lifting digitwise
+in base~$23$ produces, for EVERY $t \in \NN$, an explicit valid $7^t$-coloring of
+$\{0,\dots,23^t - 1\}$ avoiding 2-colored 4-APs (\code{erdos160_product_upper_all_t}),
+certifying $h(23^t) \le 7^t$ with exact exponent bounds $0.620 < \log_{23} 7 < 0.621$
+($23^{620} < 7^{1000} < 23^{621}$).
+\end{theorem}
+
+\FloatBarrier
+\section{Verification Architecture and Reproducibility}
+\label{sec:verif}
+
+The entire Lean~4.36.0 codebase (\code{CampaignV67}, \code{Challenge}, \code{Solution},
+\code{VerifyAxioms}) compiles with zero Mathlib dependencies, \code{autoImplicit = false},
+and \code{warningAsError = true}. All exported crown theorems depend strictly on standard
+axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with zero
+\code{sorryAx}, zero \code{Lean.ofReduceBool}, and zero \code{Lean.trustCompiler},
+independently replayed via \code{lake env leanchecker --fresh}. An independent Python~3
+oracle (\code{scripts/verify_v67.py}) enforces an AST self-audit forbidding all
+\code{float} literals and \code{ast.Div} operators, cross-checks all five modules in exact
+integer/\code{Fraction} arithmetic, passes $12/12$ adversarial negative controls, and
+verifies live Lean kernel rejection of deliberately false and \code{sorry}-tampered inputs.
+
+\FloatBarrier
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

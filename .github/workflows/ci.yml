@@ -1,0 +1,44 @@
+name: Lean 4.36.0 Zero-Mathlib & Zero-Float CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-lean-and-oracle:
+    name: Zero-Mathlib Lean 4.36.0 + leanchecker --fresh + Zero-Float Oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build CampaignV67, Solution, and VerifyAxioms (zero-Mathlib)
+        run: |
+          lake build
+
+      - name: Audit axioms strictly within [propext, Classical.choice, Quot.sound]
+        run: |
+          lake env lean -DwarningAsError=true VerifyAxioms.lean | tee verify_axioms_ci.txt
+          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|_native" verify_axioms_ci.txt; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi
+
+      - name: Fresh independent kernel replay (leanchecker --fresh)
+        run: |
+          lake env leanchecker --fresh CampaignV67
+          lake env leanchecker --fresh Solution
+
+      - name: Run zero-float Python oracle, negative controls, and live sorry-tamper test
+        run: |
+          python3 scripts/verify_v67.py --with-lean

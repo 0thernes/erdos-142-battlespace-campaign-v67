@@ -1,0 +1,28 @@
+{
+  "title": "Erdős Problem #142 Battlespace Campaign v67.0: Seventeen-Metric Zero-Mathlib Lean 4.36.0 Sovereign Strike",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "keywords": [
+    "Erdos Problem 142",
+    "Rankin constants",
+    "Behrend curvature lock",
+    "Gowers inverse theory",
+    "Shannon capacity",
+    "Paley Sarkozy numbers",
+    "Erdos Problem 160",
+    "Non-abelian Roth numbers",
+    "3-AP saturation",
+    "Hypergraph containers",
+    "Lean 4 formal verification"
+  ]
+}

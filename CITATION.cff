@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4.36.0 formalization or white paper, please cite it using these metadata."
+type: software
+title: "Erdős Problem #142 Battlespace Campaign v67.0: Seventeen-Metric Zero-Mathlib Lean 4.36.0 Sovereign Strike"
+version: 1.0.0
+date-released: "2026-12-22"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-battlespace-campaign-v67"
+url: "https://0thernes.art"
+license: Apache-2.0
+keywords:
+  - "Erdos 142"
+  - "Rankin constants"
+  - "Behrend curvature lock"
+  - "Gowers norms"
+  - "Shannon capacity"
+  - "Paley graphs"
+  - "Erdos 160"
+  - "non-abelian Roth numbers"
+  - "3-AP saturation"
+  - "hypergraph containers"
+  - "Lean 4"
+  - "formal verification"

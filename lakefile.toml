@@ -1,0 +1,19 @@
+name = "erdos_142_battlespace_campaign_v67"
+version = "1.0.0"
+defaultTargets = ["CampaignV67", "VerifyAxioms", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "CampaignV67"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

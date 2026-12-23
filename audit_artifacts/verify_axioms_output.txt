@@ -1,0 +1,70 @@
+'CampaignV67.RankinM14Tier7.tier5_k26_to_32_seven_new_all_time_world_records' depends on axioms: [propext, Quot.sound]
+'CampaignV67.RankinM14Tier7.tier6_k52_to_61_composed_records' depends on axioms: [propext, Quot.sound]
+'CampaignV67.RankinM14Tier7.tier7_k65_to_128_first_certified_records' depends on axioms: [propext, Quot.sound]
+'CampaignV67.RankinM14Tier7.obryant_all_tier_baseline_identity' depends on axioms: [propext, Quot.sound]
+'CampaignV67.RankinM14Tier7.pow_convexity_gap_all_p' depends on axioms: [propext, Quot.sound]
+'CampaignV67.RankinM14Tier7.behrend_dM2_curvature_lock_all_p' depends on axioms: [propext, Quot.sound]
+'CampaignV67.GowersCharPAndRoth.kelley_meka_log_loss_accounting' depends on axioms: [propext]
+'CampaignV67.GowersCharPAndRoth.char_p_quad_rank_reg_no_blowup' depends on axioms: [propext, Quot.sound]
+'CampaignV67.GowersCharPAndRoth.quad_spreadness_multiplicative_termination' depends on axioms: [propext, Quot.sound]
+'CampaignV67.GowersCharPAndRoth.f5_3_green13_quadratic_4ap_deficit' does not depend on any axioms
+'CampaignV67.GowersCharPAndRoth.killer_A_and_killer_B_double_log_collapse' depends on axioms: [propext, Quot.sound]
+'CampaignV67.GowersCharPAndRoth.degree3_exp_blowup_vs_conditioned_poly' depends on axioms: [propext, Quot.sound]
+'CampaignV67.GowersCharPAndRoth.UT4.ut4_int_exact_3step_nilpotent' depends on axioms: [propext, Quot.sound]
+'CampaignV67.GowersCharPAndRoth.gowers_u_succ_dim_eq_one_all_f2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.GowersCharPAndRoth.quartic_phase_strict_u2_lt_u3_lt_u4_lt_u5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.GowersCharPAndRoth.f7_2_cubic_blindspot_5ap_skew' does not depend on any axioms
+'CampaignV67.GowersCharPAndRoth.ghost_window_parametric_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV67.GowersCharPAndRoth.ghost_windows_all_five_2026_exponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.NonAbelianAndAG3q.bbCheck_all_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV67.NonAbelianAndAG3q.exact_order12_D12_and_Dic3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV67.NonAbelianAndAG3q.exact_order14_and_order16_nonabelian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.NonAbelianAndAG3q.exact_order18_20_21_D18_F20_F21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.NonAbelianAndAG3q.bose_plane_pencil_cap_upper_all_q' depends on axioms: [propext, Quot.sound]
+'CampaignV67.NonAbelianAndAG3q.exact_r4_F5_and_F7' depends on axioms: [propext]
+'CampaignV67.SatGamesContainersILP.mod4_parity_saturation_all_N' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.SatGamesContainersILP.exact_saturation_witnesses_up_to_26' does not depend on any axioms
+'CampaignV67.SatGamesContainersILP.biased_erdos_selfridge_round_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.SatGamesContainersILP.exact_AE3_thresholds_and_MB4_N11' depends on axioms: [propext]
+'CampaignV67.SatGamesContainersILP.hypergraph_container_soundness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.SatGamesContainersILP.shearer_scott_sokal_radius_bound' depends on axioms: [propext, Quot.sound]
+'CampaignV67.SatGamesContainersILP.goutam_pal_4ap_ilp_refutation_and_gap_law' depends on axioms: [propext, Quot.sound]
+'CampaignV67.SatGamesContainersILP.crt_periodic_lift_composition' depends on axioms: [propext, Quot.sound]
+'CampaignV67.SatGamesContainersILP.carry_free_base_b_digital_lift' depends on axioms: [propext, Quot.sound]
+'CampaignV67.PaleyErdos160Shannon.binary_syndrome_shannon_capacity_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.PaleyErdos160Shannon.shannon_ten_new_odd_cycle_records' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV67.PaleyErdos160Shannon.mcqCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV67.PaleyErdos160Shannon.paley_exact_of_verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV67.PaleyErdos160Shannon.paley_sarkozy_269_to_317' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV67.PaleyErdos160Shannon.paley_sarkozy_337_to_373' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV67.PaleyErdos160Shannon.paley_sarkozy_389_to_401' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV67.PaleyErdos160Shannon.erdos160_product_upper_all_t' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Solution.solve_M14_M40' depends on axioms: [propext, Quot.sound]
+'Solution.solve_M01_M03_M04_M07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_M18_M17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_M24_M25_M26_M27_M38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_M31_M19_M30_M29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.non_vacuity_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.adversarial_negative_controls' does not depend on any axioms
